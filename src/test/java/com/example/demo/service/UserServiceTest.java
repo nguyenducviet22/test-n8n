@@ -51,4 +51,20 @@ class UserServiceTest {
             userService.getUser(2L);
         });
     }
+
+    @Test
+    void testCreateUser() {
+        User userToSave = new User("Jane Doe", "jane.doe@example.com");
+        User savedUser = new User("Jane Doe", "jane.doe@example.com");
+        savedUser.setId(2L);
+
+        when(userRepository.save(userToSave)).thenReturn(savedUser);
+
+        User result = userService.createUser(userToSave);
+
+        assertNotNull(result);
+        assertEquals(2L, result.getId());
+        assertEquals("Jane Doe", result.getName());
+        assertEquals("jane.doe@example.com", result.getEmail());
+    }
 }
