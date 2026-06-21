@@ -18,4 +18,8 @@ public class UserService {
     public User getUser(Long id) {
         return userRepository.findById(id).get();
     }
+
+    public User createUser(User user) {
+        return userRepository.save(user);
+    }
 }
